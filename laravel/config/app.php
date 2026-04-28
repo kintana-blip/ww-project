@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL', 'https://reimagined-doodle-7vqw7px57q662wrq4-8000.app.github.dev/'),
 
     /*
     |--------------------------------------------------------------------------
