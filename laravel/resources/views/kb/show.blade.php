@@ -109,7 +109,7 @@
 
                 <!-- Add Comment Form -->
                 <h4 class="font-bold text-gray-800 mb-4">Ajouter un commentaire</h4>
-                <form method="POST" action="{{ route('kb.comment.store', $article->id) }}" class="space-y-4">
+                <form method="POST" action="{{ route('kb.comment', $article->id) }}" class="space-y-4">
                     @csrf
                     
                     <div>

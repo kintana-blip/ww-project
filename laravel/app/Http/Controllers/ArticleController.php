@@ -13,8 +13,20 @@ class ArticleController extends Controller
     /**
      * Display a listing of the resource (publique - accueil KB)
      */
-    public function index()
+    public function index(Request $request)
     {
+        // Si c'est une requête depuis l'admin, afficher tous les articles
+        if ($request->routeIs('admin.articles.index')) {
+            $articles = Article::with('category', 'tags')
+                ->latest('created_at')
+                ->paginate(15);
+            
+            $categories = Category::all();
+            
+            return view('admin.articles.index', compact('articles', 'categories'));
+        }
+
+        // Sinon, afficher les articles publiés pour le public
         $articles = Article::with('category', 'tags')
             ->where('published_at', '<=', now())
             ->latest('published_at')
@@ -116,6 +128,17 @@ class ArticleController extends Controller
      */
     public function show(string $slug)
     {
+        // Si c'est une requête depuis l'admin, afficher l'article en mode édition
+        if (request()->routeIs('admin.articles.show')) {
+            $article = Article::with('category', 'tags', 'comments')
+                ->where('id', $slug)
+                ->orWhere('slug', $slug)
+                ->firstOrFail();
+
+            return view('admin.articles.show', compact('article'));
+        }
+
+        // Sinon, afficher l'article pour le public
         $article = Article::with('category', 'tags', 'comments')
             ->where('slug', $slug)
             ->firstOrFail();

@@ -14,6 +14,10 @@ class Article extends Model
 
     protected $fillable = ['category_id', 'title', 'slug', 'content', 'image', 'published_at'];
 
+    protected $casts = [
+        'published_at' => 'datetime',
+    ];
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
